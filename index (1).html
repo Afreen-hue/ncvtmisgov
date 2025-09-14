@@ -1,0 +1,293 @@
+<!-- Save this as replica.html and open in your browser -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ministry of Skill Development And Entrepreneurship - Replica</title>
+<style>
+  :root{
+    --blue-dark:#0b4ea2;
+    --blue-mid:#2e86d1;
+    --blue-light:#cfe9ff;
+    --border-blue:#1f6fb0;
+    --panel-bg:#f3f9ff;
+    --page-width:1200px;
+    --font-sans: "Verdana", "Arial", sans-serif;
+  }
+
+  html,body{height:100%; margin:0; background:#fff; font-family:var(--font-sans); color:#222; font-size:13px;}
+  .page{width:100%; display:flex; justify-content:center; padding:12px 0 40px 0;}
+  .wrap{width:var(--page-width); min-width:980px;}
+
+  /* top white header with emblem & title */
+  .topbar{display:flex; align-items:center; gap:14px; padding:10px 6px; background:#fff; border-bottom:4px solid #cfe9ff;}
+  .emblem{
+    width:72px; height:72px; border-radius:6px;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 1px 0 rgba(0,0,0,0.05);
+  }
+  .emblem img{width:48px; height:48px; object-fit:contain;}
+  .title{
+    color:var(--blue-dark); font-size:24px; font-weight:700; letter-spacing:0.3px;
+    font-family: "Times New Roman", Georgia, serif;
+  }
+
+  /* little top-right utilities */
+  .top-links{float:right; display:flex; gap:10px; align-items:center; margin-top:6px;}
+  .top-links a{color:#004080; text-decoration:none; font-size:12px;}
+
+  /* nav bar */
+  .nav{
+    margin-top:6px;
+    background:linear-gradient(#6fb3e8,#3b93d6);
+    padding:6px 0;
+    border-radius:0;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100vw;
+    margin-left:calc(50% - 50vw);
+    margin-right:calc(50% - 50vw);
+  }
+  .nav a{display:inline-block; color:#fff; padding:6px 10px; text-decoration:none; font-weight:600; font-size:13px; border-right:1px solid rgba(255,255,255,0.12);}
+  .nav a:last-child{border-right:none;}
+
+  /* main "card" */
+  .card { margin-top:12px; background:#fff; padding:10px; border:4px solid #e4f2ff; box-shadow: 0 0 0 4px rgba(11,78,162,0.05) inset; }
+  .card-inner{ border:3px solid var(--border-blue); padding:10px; }
+  .page-header{font-size:20px; font-weight:700; padding:8px 6px; color:#123e6b; margin-bottom:6px;}
+
+  .section { border:2px solid #cde8ff; margin:8px 0; background:linear-gradient(#eaf6ff,#fbffff); }
+  .section .section-title{ background:linear-gradient(#4795d4,#2b74b2); color:white; padding:8px; font-weight:700; font-size:15px; border-bottom:2px solid rgba(0,0,0,0.05); }
+  .search-body{padding:14px 16px; background: #fff; border:1px solid rgba(0,0,0,0.02);}
+
+  .form-grid{ display:grid; grid-template-columns: 560px 1fr; column-gap:18px; align-items:center; row-gap:10px; }
+  .form-row{display:flex; align-items:center;}
+  label{width:260px; font-weight:700; color:#333; padding-left:6px;}
+  input[type="text"], select{
+    width:320px; padding:7px 8px; border:1px solid #9fb7d6; border-radius:3px; font-size:13px;
+    background:linear-gradient(#fff,#f7fbff);
+  }
+  .asterisk{color:#d22; margin-left:4px; font-weight:800;}
+  .form-actions{margin-top:14px; text-align:center;}
+  .btn{ display:inline-block; padding:6px 16px; border-radius:4px; border:1px solid #0b63a8; font-weight:700; cursor:pointer; box-shadow: 0 1px 0 rgba(255,255,255,0.3) inset; }
+  .btn.search{background:linear-gradient(#2f9ffd,#0b63a8); color:#fff;}
+  .btn.clear{background:linear-gradient(#f3f3f3,#e2e2e2); color:#222; border-color:#999;}
+
+  .results{ margin-top:12px; padding:10px; border:2px solid #cde8ff; background:#fff; }
+  .results .row{display:flex; padding:6px 10px; border-bottom:1px solid #eef6ff;}
+  .results .row .label{width:200px; font-weight:700; color:#1a3f63;}
+  .results .row .value{flex:1; color:#222;}
+  .mini-row{display:flex; gap:12px; align-items:center;}
+
+  .marks-table-wrap{overflow-x:auto; padding:10px;}
+  table.marks{ width:100%; border-collapse:collapse; text-align:center; font-size:13px; }
+  table.marks th, table.marks td{ border:1px solid #8fbfe6; padding:8px 6px; }
+  table.marks thead th{ background:linear-gradient(#bfe6ff,#8fcff8); color:#003a63; font-weight:700; font-size:13px; }
+  table.marks tr.total-row td{font-weight:800; background:#dff0ff;}
+
+  .redirect-btn{ display:inline-block; margin:12px auto 0; padding:6px 18px; border-radius:4px; background:#2e86d1; color:#fff;
+    border:1px solid #144b7a; font-weight:700; text-align:center; cursor:pointer; }
+
+  .fetched{ position:fixed; right:24px; bottom:40px; width:300px; background:linear-gradient(#e6f8dd,#d9f0c7);
+    border:1px solid #6fbf2f; box-shadow:0 4px 12px rgba(0,0,0,0.12); padding:10px; border-radius:6px; color:#0b5800; font-size:13px; }
+  .fetched strong{display:block; margin-bottom:6px; color:#0a4d00;}
+
+  .footer{margin-top:12px; border-top:2px solid #e6f3ff; padding-top:10px; color:#1e4f73; font-size:12px; display:flex; justify-content:space-between;}
+  .copyright{color:#666; font-size:12px;}
+  @media (max-width:1100px){
+    .form-grid{grid-template-columns:1fr; }
+    label{width:220px;}
+    input[type="text"], select{width:100%;}
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="wrap">
+
+      <!-- top white header -->
+      <div class="topbar">
+        <div class="emblem" aria-hidden="true">
+          <!-- replaced SVG with image -->
+          <img src="images.jpeg" alt="Emblem">
+        </div>
+        <div style="flex:1;">
+          <div class="title">Ministry of Skill Development And Entrepreneurship</div>
+        </div>
+        <div class="top-links">
+          <a href="#">Support</a> | <a href="#">Login</a> | <a href="#">FAQ</a> | <a href="#">Help</a> | <a href="#">SiteMap</a>
+        </div>
+      </div>
+
+      <!-- nav -->
+      <div class="nav" style="margin-top:8px;">
+        <a href="#">Home</a><a href="#">ITI</a><a href="#">Trainee</a><a href="#">Verification</a><a href="#">Instructor</a><a href="#">Examiner</a><a href="#">Calendar</a><a href="#">CFI</a><a href="#">Help</a><a href="#">Dashboard</a><a href="#">Complaint Tool</a>
+      </div>
+
+      <!-- big outer card with double border -->
+      <div class="card">
+        <div class="card-inner">
+
+          <div class="page-header">Trainee MarkSheet</div>
+
+          <!-- Search Criteria section -->
+          <div class="section">
+            <div class="section-title">Search Criteria</div>
+            <div class="search-body">
+              <form id="searchForm" onsubmit="document.getElementById('resultsBlock').scrollIntoView({behavior:'smooth'}); return false;">
+                <div class="form-grid">
+                  <!-- left column including Roll -->
+                  <div>
+                    <div class="form-row" style="margin-bottom:8px;">
+                      <label for="roll">Roll Number/Registration Number <span class="asterisk">*</span></label>
+                      <input id="roll" name="roll" type="text" value="R205486156526" />
+                    </div>
+
+                    <div class="form-row" style="margin-bottom:8px;">
+                      <label for="annual">Please Select Annual <span class="asterisk">*</span></label>
+                      <select id="annual" name="annual"><option>(Annual All)</option></select>
+                    </div>
+
+                  </div>
+
+                  <!-- right column including Exam system -->
+                  <div>
+                    <div class="form-row" style="margin-bottom:8px;">
+                      <label for="exam" style="width:180px;">Exam System <span class="asterisk">*</span></label>
+                      <select id="exam" name="exam" style="width:160px;">
+                        <option>Annual</option>
+                        <option>Semester</option>
+                      </select>
+                    </div>
+                    <!-- spacer -->
+                    <div style="height:42px;"></div>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button class="btn search" type="submit">Search</button>
+                  <button class="btn clear" type="reset">Clear</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Search Results -->
+          <div id="resultsBlock" class="results" style="margin-top:12px;">
+            <div style="padding:6px 4px;">
+              <div style="display:flex; gap:10px;">
+                <div style="flex:1;">
+                  <div class="row"><div class="label">Roll Number:</div><div class="value">205486156526</div></div>
+                  <div class="row"><div class="label">Trade Name:</div><div class="value">Fitter (NSQF)</div></div>
+                  <div class="row"><div class="label">ITI Code:</div><div class="value"><a href="#" style="color:#1f6fb0; text-decoration:none;">PR21000224</a></div></div>
+                  <div class="row"><div class="label">Overall Result:</div><div class="value" style="font-weight:800;color:#127022;">Pass</div></div>
+                </div>
+
+                <div style="flex:1;">
+                  <div class="row"><div class="label">Trainee Name:</div><div class="value">AJAYA KUMAR BEHERA</div></div>
+                  <div class="row"><div class="label">Exam Session:</div><div class="value">Jul-2022</div></div>
+                  <div class="row"><div class="label">ITI Name:</div><div class="value">ASMACS ITC</div></div>
+                  <div class="row"><div class="label">Academic Session:</div><div class="value">Sep-2020 (Annual All)</div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- marks table -->
+            <div class="marks-table-wrap">
+              <table class="marks" role="table" aria-label="marks table">
+                <thead>
+                  <tr>
+                    <th>S.No.</th>
+                    <th>Year</th>
+                    <th>Trade Theory Max. Marks</th>
+                    <th>Trade Theory Marks Secured</th>
+                    <th>Employability Skills Max. Marks</th>
+                    <th>Employability Skills Marks Secured</th>
+                    <th>Trade Practical Max. Marks</th>
+                    <th>Trade Practical Marks Secured</th>
+                    <th>Formative Assessment Max. Marks</th>
+                    <th>Formative Assessment Marks Secured</th>
+                    <th>Total Max. Marks</th>
+                    <th>Total Marks Secured</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Year-1</td>
+                    <td>100</td>
+                    <td>65</td>
+                    <td>50</td>
+                    <td>40</td>
+                    <td>250</td>
+                    <td>193</td>
+                    <td>200</td>
+                    <td>182</td>
+                    <td>600</td>
+                    <td>480</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Year-2</td>
+                    <td>100</td>
+                    <td>62</td>
+                    <td>50</td>
+                    <td>34</td>
+                    <td>250</td>
+                    <td>194</td>
+                    <td>200</td>
+                    <td>188</td>
+                    <td><strong>600</strong></td>
+                    <td><strong>478</strong></td>
+                  </tr>
+                  <tr class="total-row">
+                    <td colspan="2" style="text-align:left; padding-left:14px;">Total</td>
+                    <td>200</td>
+                    <td>127</td>
+                    <td>100</td>
+                    <td>74</td>
+                    <td>500</td>
+                    <td>387</td>
+                    <td>400</td>
+                    <td>370</td>
+                    <td>1200</td>
+                    <td>958</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style="padding:12px 8px;">
+              <div class="row"><div class="label">Result Date:</div><div class="value">11-Jul-2022</div></div>
+            </div>
+
+            <div style="text-align:center; padding-bottom:8px;">
+              <a href="#" class="redirect-btn">Redirect To Answer Sheet</a>
+            </div>
+          </div>
+
+        </div> <!-- card-inner -->
+      </div> <!-- card -->
+
+      <!-- Footer + hits -->
+      <div class="footer">
+        <div class="copyright">© 2015 Ministry of Skill Development And Entrepreneurship, Government of India.</div>
+        <div style="text-align:right; color:#1f6fb0;">
+          Total Hits : 524,795,833 &nbsp; | &nbsp; Yearly Hits : 2,923,983 &nbsp; | &nbsp; Monthly Hits : 48,475,585
+        </div>
+      </div>
+
+      <!-- floating green info -->
+      <div class="fetched">
+        <strong>Result Fetched for:</strong>
+        1. Roll No. / Registration No.: <span style="font-weight:700;">205486156526</span><br>
+        2. Exam System: (Annual All)<br>
+        3. Semester: All
+      </div>
+
+    </div> <!-- wrap -->
+  </div> <!-- page -->
+</body>
+</html>
